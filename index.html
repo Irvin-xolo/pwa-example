@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minima PWA</title>
+
+  <!-- Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0A84FF" />
+
+  <!-- Apple touch icon -->
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+  <!-- Critical CSS inline (small) -->
+  <style>
+    :root { --brand: #0A84FF; --bg: #fff; --text: #111; }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue";background:var(--bg);color:var(--text);}
+    #splash { display:flex; align-items:center; justify-content:center; height:100vh; background:linear-gradient(180deg, #f7fbff, #fff); }
+    .logo { width:120px; height:120px; border-radius:24px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:36px; color:white; background:var(--brand); box-shadow:0 6px 18px rgba(10,132,255,0.16); }
+    .app { display:none; padding:1.25rem; max-width:900px; margin:0 auto; }
+    header { display:flex; align-items:center; gap:1rem; }
+    main { margin-top:1rem; }
+    .install-btn { margin-left:auto; padding:.5rem .75rem; border-radius:8px; background:var(--brand); color:#fff; border:0; cursor:pointer; }
+    footer { margin-top:2rem; font-size:.9rem; color:#666; }
+  </style>
+</head>
+<body>
+  <!-- Splash -->
+  <div id="splash" aria-hidden="true">
+    <div class="logo">M</div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" class="app" role="application" aria-live="polite">
+    <header>
+      <div style="display:flex;align-items:center;gap:.75rem;">
+        <img src="/icons/icon-72.png" alt="Minima" style="width:44px;height:44px;border-radius:10px;">
+        <h1 style="margin:0;font-size:1.1rem;">Minima PWA</h1>
+      </div>
+      <button id="installBtn" class="install-btn" style="display:none;">Instalar</button>
+    </header>
+
+    <main>
+      <p>Bienvenido a la PWA de ejemplo. Esta app usa App Shell y tiene un Service Worker con cache básico.</p>
+
+      <section>
+        <h2>Home</h2>
+        <p>Este es el contenido estático principal (app shell).</p>
+      </section>
+
+      <section>
+        <h2>Pruebas</h2>
+        <button id="offlineTest">Simular petición offline</button>
+        <div id="result" style="margin-top:.5rem;color:#333;"></div>
+      </section>
+
+      <footer>
+        <small>PWA example Irvin</small>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
